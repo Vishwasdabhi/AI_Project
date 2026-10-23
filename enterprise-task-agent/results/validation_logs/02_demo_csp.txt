@@ -1,0 +1,100 @@
+CSP: joint employee/start domains; slots [start, end); external approvals are immutable inputs.
+{
+  "normal": {
+    "status": "SAT",
+    "assignment": {
+      "T-HR-01": [
+        "EMP-002",
+        0
+      ],
+      "T-FIN-01": [
+        "EMP-003",
+        1
+      ],
+      "T-ADM-01": [
+        "EMP-004",
+        1
+      ],
+      "T-ADM-02": [
+        "EMP-004",
+        3
+      ],
+      "T-HR-02": [
+        "EMP-002",
+        4
+      ],
+      "T-IT-02": [
+        "EMP-005",
+        2
+      ],
+      "T-IT-01": [
+        "EMP-005",
+        1
+      ]
+    },
+    "reasons": [],
+    "nodes": 7,
+    "backtracks": 0,
+    "runtime_seconds": 0.00043470002128742635
+  },
+  "unavailable_staff": {
+    "status": "UNSAT",
+    "assignment": {},
+    "reasons": [
+      "No legal staff/time domain: T-IT-01, T-IT-02"
+    ],
+    "nodes": 0,
+    "backtracks": 0,
+    "runtime_seconds": 0.00010370000381954014
+  },
+  "resource_competition": {
+    "status": "UNSAT",
+    "assignment": {},
+    "reasons": [
+      "Exhausted staff/time assignments under non-overlap and precedence constraints; not a minimal conflict explanation"
+    ],
+    "nodes": 1,
+    "backtracks": 1,
+    "runtime_seconds": 3.819999983534217e-05
+  },
+  "approval_pending": {
+    "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
+    "assignment": {},
+    "reasons": [
+      "T-IT-02: external approval equipment is pending or lacks authorised provenance"
+    ],
+    "nodes": 0,
+    "backtracks": 0,
+    "runtime_seconds": 1.479999627918005e-05
+  },
+  "approval_rejected": {
+    "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
+    "assignment": {},
+    "reasons": [
+      "T-IT-02: external approval equipment is rejected or lacks authorised provenance"
+    ],
+    "nodes": 0,
+    "backtracks": 0,
+    "runtime_seconds": 1.9799976143985987e-05
+  },
+  "insufficient_budget": {
+    "status": "UNSAT",
+    "assignment": {},
+    "reasons": [
+      "Total approved task cost exceeds budget"
+    ],
+    "nodes": 0,
+    "backtracks": 0,
+    "runtime_seconds": 1.650000922381878e-05
+  },
+  "impossible_deadline": {
+    "status": "UNSAT",
+    "assignment": {},
+    "reasons": [
+      "No legal staff/time domain: T-ADM-01"
+    ],
+    "nodes": 0,
+    "backtracks": 0,
+    "runtime_seconds": 7.529999129474163e-05
+  }
+}

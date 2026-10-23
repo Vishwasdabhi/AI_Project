@@ -1,0 +1,105 @@
+{
+  "aggregate": {
+    "q_learning": {
+      "cumulative_reward": {
+        "mean": 47.827,
+        "std_across_runs": 3.9513423035722925
+      },
+      "episode_length": {
+        "mean": 3.158,
+        "std_across_runs": 0.246973682808513
+      },
+      "tool_calls": {
+        "mean": 3.158,
+        "std_across_runs": 0.246973682808513
+      },
+      "approval_requests": {
+        "mean": 0.449,
+        "std_across_runs": 0.0629603049547888
+      },
+      "invalid_attempts": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "unauthorised_attempts": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "policy_violations": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "terminated": {
+        "mean": 0.974,
+        "std_across_runs": 0.015620499351813323
+      },
+      "truncated": {
+        "mean": 0.026,
+        "std_across_runs": 0.015620499351813309
+      },
+      "return_std_within_run": {
+        "mean": 56.021236158555354,
+        "std_across_runs": 1.1895647386209962
+      },
+      "completion_percentage": {
+        "mean": 53.4,
+        "std_across_runs": 4.211887937730537
+      }
+    },
+    "rules": {
+      "cumulative_reward": {
+        "mean": 56.203,
+        "std_across_runs": 2.943312079953466
+      },
+      "episode_length": {
+        "mean": 3.587,
+        "std_across_runs": 0.12217200988769888
+      },
+      "tool_calls": {
+        "mean": 3.587,
+        "std_across_runs": 0.12217200988769888
+      },
+      "approval_requests": {
+        "mean": 0.515,
+        "std_across_runs": 0.04438468204234431
+      },
+      "invalid_attempts": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "unauthorised_attempts": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "policy_violations": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "terminated": {
+        "mean": 1,
+        "std_across_runs": 0.0
+      },
+      "truncated": {
+        "mean": 0,
+        "std_across_runs": 0.0
+      },
+      "return_std_within_run": {
+        "mean": 51.362214639477216,
+        "std_across_runs": 1.43304303085163
+      },
+      "completion_percentage": {
+        "mean": 62.0,
+        "std_across_runs": 3.0659419433511803
+      }
+    }
+  },
+  "episodes_per_training_run": 2500,
+  "evaluation_episodes_per_run": 200,
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ]
+}

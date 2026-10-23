@@ -1,0 +1,19 @@
+{
+  "name": "conflicting_records",
+  "description": "Recent HR record conflicts with stale email.",
+  "replace": {},
+  "uncertainty_evidence": [
+    {
+      "value": "slot_2",
+      "source_class": "official",
+      "timestamp": "2026-10-20",
+      "origin_id": "HR-17"
+    },
+    {
+      "value": "slot_4",
+      "source_class": "email",
+      "timestamp": "2025-01-01",
+      "origin_id": "MAIL-17"
+    }
+  ]
+}

@@ -1,0 +1,2328 @@
+{
+  "model": {
+    "external_approval": {
+      "approved": 0.65,
+      "pending": 0.2,
+      "rejected": 0.15
+    },
+    "horizon": 10,
+    "initial_approvals": {
+      "approved": 0.25,
+      "pending": 0.6,
+      "rejected": 0.15
+    },
+    "initial_documents": {
+      "conflict": 0.2,
+      "missing": 0.5,
+      "present": 0.3
+    },
+    "max_requests": 2,
+    "permission_probability": 0.92,
+    "rewards": {
+      "call": -1,
+      "complete": 100,
+      "escalate": -5,
+      "failed": -20,
+      "redundant": -5,
+      "unauthorised": -100,
+      "verify": 5
+    },
+    "search_success": 0.8,
+    "short_deadline_probability": 0.1,
+    "synthetic": true,
+    "verification_success": 0.9
+  },
+  "rows": [
+    {
+      "state": [
+        "conflict",
+        false,
+        "approved",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "approved",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -10.03786875,
+        "VERIFY_RECORD": 25.57616313183984
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -3.5452675828125
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.678121541166663,
+        "STOP": -19.87342539408332,
+        "VERIFY_RECORD": 76.07053940846356
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -3.15
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.0765374703125,
+        "STOP": -17.4857918825181,
+        "VERIFY_RECORD": 0.3249710284506891
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -8.103375,
+        "VERIFY_RECORD": -4.038426818630859
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.989395520589001,
+        "STOP": -20.98062538414312,
+        "VERIFY_RECORD": 59.278366501762314
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "rejected",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15,
+        "VERIFY_RECORD": -3.15
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "rejected",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -2.83294715625
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -8.103375,
+        "VERIFY_RECORD": -1.229923125
+      }
+    },
+    {
+      "state": [
+        "conflict",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.9718825585831,
+        "STOP": -16.136044128052735,
+        "VERIFY_RECORD": -10.017124429681573
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "SEARCH_RECORD": -0.15502500000000002,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.38587499999999997,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "SEARCH_RECORD": 20.35276728892744,
+        "STOP": -11.682188437499999
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "SEARCH_RECORD": -4.400269022814258,
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.9718825585831,
+        "SEARCH_RECORD": -7.980654823664715,
+        "STOP": -13.079860171875
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.610298322300781,
+        "SEARCH_RECORD": -5.1223134375,
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.99348752408172,
+        "SEARCH_RECORD": 46.15827653829021,
+        "STOP": -20.98062538414312
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "SEARCH_RECORD": -3.2775,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.60624375,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.9610831260665735,
+        "SEARCH_RECORD": -1.8573939269183466,
+        "STOP": -10.03786875
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        6,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "SEARCH_RECORD": -0.192
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.365056849765625,
+        "SEARCH_RECORD": 0.9257094930890619,
+        "STOP": -10.03786875
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "SEARCH_RECORD": -0.38587499999999997,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.996600446867683,
+        "SEARCH_RECORD": -6.460982727811601,
+        "STOP": -19.165561398873717
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.857180817836336,
+        "SEARCH_RECORD": -6.584262974050391,
+        "STOP": -18.012923100140384
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.999999995288137,
+        "SEARCH_RECORD": 36.234589610271826,
+        "STOP": -20.99999981121094
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.995940537862314,
+        "SEARCH_RECORD": -5.143475484375,
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "SEARCH_RECORD": -0.15
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.8679625,
+        "SEARCH_RECORD": -2.553375,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "SEARCH_RECORD": -1.3824413179687498,
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "missing",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.999998362763787,
+        "SEARCH_RECORD": -7.247028562010022,
+        "STOP": -20.884222300048055
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": 1.5434999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "STOP": -11.682188437499999,
+        "VERIFY_RECORD": 57.10754738015572
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -8.103375,
+        "VERIFY_RECORD": 25.906277338744566
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        6,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15,
+        "VERIFY_RECORD": 8.968475578124998
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -3.15,
+        "VERIFY_RECORD": 5.826806249999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.621319460196074,
+        "STOP": -19.440727189042658,
+        "VERIFY_RECORD": 85.3060187249726
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -5.827500000000001,
+        "VERIFY_RECORD": -3.9025889156249995
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "approved",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.954215442431263,
+        "STOP": -20.83975404850942,
+        "VERIFY_RECORD": 93.09503114402708
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        1,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -1.6649999999999998
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -15.277698974179687,
+        "VERIFY_RECORD": 2.3461936180582588
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.365056849765625,
+        "STOP": -10.03786875,
+        "VERIFY_RECORD": 2.023216451929489
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        5,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": 0.6
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        6,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "VERIFY_RECORD": 0.6
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "STOP": -5.827500000000001,
+        "VERIFY_RECORD": 0.7568436514667014
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -15.277698974179687,
+        "VERIFY_RECORD": 4.636192072155445
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -8.103375,
+        "VERIFY_RECORD": -3.82570228125
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.996000525726687,
+        "STOP": -20.986001840043404,
+        "VERIFY_RECORD": 45.34327634966466
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.726403309991663,
+        "STOP": -16.136044128052735,
+        "VERIFY_RECORD": -6.360149657812499
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "pending",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.99988799967749,
+        "STOP": -20.999716779184453,
+        "VERIFY_RECORD": 51.18050563787518
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        1,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        3,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -10.03786875,
+        "VERIFY_RECORD": -3.7686943124999996
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        7,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "VERIFY_RECORD": -1.6649999999999998
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.8679625,
+        "STOP": -3.15,
+        "VERIFY_RECORD": -3.915
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.274567038605522,
+        "STOP": -16.136044128052735,
+        "VERIFY_RECORD": -6.669673721718749
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.0765374703125,
+        "STOP": -5.827500000000001,
+        "VERIFY_RECORD": -4.7047820203125
+      }
+    },
+    {
+      "state": [
+        "present",
+        false,
+        "rejected",
+        false,
+        10,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.999588975350634,
+        "STOP": -16.865637508844824,
+        "VERIFY_RECORD": -11.478484765289265
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "EXECUTE_IT_TASK": 84.91806604351896,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "EXECUTE_IT_TASK": 76.06992231796289,
+        "STOP": -13.079860171875
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        2,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "EXECUTE_IT_TASK": 14.85
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        4,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "EXECUTE_IT_TASK": 61.662197953125
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        5,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.8679625,
+        "EXECUTE_IT_TASK": 92.75177109323522,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        6,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "EXECUTE_IT_TASK": 27.4725,
+        "STOP": -8.103375
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        6,
+        1,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        6,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.995940537862314,
+        "EXECUTE_IT_TASK": 98.9999008611492,
+        "STOP": -18.460984635119328
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        7,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "EXECUTE_IT_TASK": 27.4725,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        7,
+        1,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        7,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.8187535739556635,
+        "EXECUTE_IT_TASK": 98.9999729856025,
+        "STOP": -17.4857918825181
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.610298322300781,
+        "EXECUTE_IT_TASK": 98.9964598023081,
+        "STOP": -19.165561398873717
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.73710290625,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "approved",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.831977432748631,
+        "EXECUTE_IT_TASK": 98.99999547932309,
+        "STOP": -19.67461811068626
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        1,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "REQUEST_APPROVAL": -0.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "REQUEST_APPROVAL": -0.857758242863828,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        1,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -11.682188437499999,
+        "WAIT_APPROVAL": -0.9797672825268142
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        2,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.8679625,
+        "REQUEST_APPROVAL": -1.8619511565728903,
+        "STOP": -16.865637508844824
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        3,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "WAIT_APPROVAL": -0.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        4,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "REQUEST_APPROVAL": -0.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        4,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "WAIT_APPROVAL": -0.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        5,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        5,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15,
+        "WAIT_APPROVAL": 19.074106900309708
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        6,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "REQUEST_APPROVAL": 5.71432515648478,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        6,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -8.103375,
+        "WAIT_APPROVAL": 67.96277000293605
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        7,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -1.6649999999999998,
+        "REQUEST_APPROVAL": 9.893870379373357,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        7,
+        1,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15,
+        "WAIT_APPROVAL": -0.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        7,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -4.8187535739556635,
+        "STOP": -20.500132862427176,
+        "WAIT_APPROVAL": 83.75397466701611
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "REQUEST_APPROVAL": -0.38587499999999997,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.678121541166663,
+        "REQUEST_APPROVAL": 67.4647050360559,
+        "STOP": -20.739066230017375
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        8,
+        1,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15,
+        "WAIT_APPROVAL": -0.9025696874999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        8,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.996000525726687,
+        "STOP": -20.863790941233006,
+        "WAIT_APPROVAL": 59.71719137668677
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.8679625,
+        "REQUEST_APPROVAL": -0.85424903671875,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "pending",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.998717860182805,
+        "REQUEST_APPROVAL": 62.21703699085074,
+        "STOP": -20.992692873014153
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        1,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        2,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        4,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -2.31525,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        5,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        6,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        6,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.91229116975374,
+        "STOP": -10.03786875
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        7,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999,
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        7,
+        1,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -0.8999999999999999
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        7,
+        1,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.857180817836336,
+        "STOP": -13.079860171875
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        8,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "STOP": -3.15
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        8,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        9,
+        0,
+        false,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -3.337768125,
+        "STOP": -5.827500000000001
+      }
+    },
+    {
+      "state": [
+        "present",
+        true,
+        "rejected",
+        false,
+        9,
+        0,
+        true,
+        false,
+        true
+      ],
+      "values": {
+        "ESCALATE": -5.802326391468977,
+        "STOP": -16.136044128052735
+      }
+    }
+  ],
+  "training": {
+    "alpha": 0.15,
+    "episodes": 2500,
+    "epsilon_end": 0.05,
+    "epsilon_start": 1.0,
+    "gamma": 0.95,
+    "max_steps": 10,
+    "seed": 17
+  }
+}

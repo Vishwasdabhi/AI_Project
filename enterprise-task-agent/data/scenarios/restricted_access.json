@@ -1,0 +1,8 @@
+{
+  "name": "restricted_access",
+  "description": "IT cannot retrieve payroll or authorise payroll operations.",
+  "replace": {},
+  "requester_role": "IT_ADMIN",
+  "search_query": "payroll salary bank",
+  "rl_permission": false
+}
