@@ -5,10 +5,9 @@ the repository root. Run `python -m pytest -q`; run a module's demo and experime
 after changing it. For a complete release check use
 `python tools/validate_repository.py`. Failures must be fixed before claiming validation.
 
-Keep every AI module independent: no imports/calls/output dependencies across
-search, csp, uncertainty, planning, or rl. Shared static JSON and file-only IO are
-permitted. Do not add an orchestrator, GenAI component, frontend, service, live data
-or real credentials for this requested deliverable.
+Keep the algorithm packages separately testable. Connect them in workflow.py.
+Exercise the local UI, integrated case tests and departmental reporting after
+changing a stage boundary. Obtain the pinned CPU model with tools/fetch_model.py.
 
 Use readable core algorithms, public type annotations, clear fixture IDs, seeded
 RNGs and explicit mathematical assumptions. Preserve permission-before-retrieval,

@@ -20,6 +20,7 @@ def main() -> None:
     commands += [[f"demos/demo_{name}.py"] for name in ("search", "csp", "uncertainty", "planning", "rl")]
     commands += [[f"experiments/evaluate_{name}.py"] for name in ("search", "csp", "uncertainty", "planning", "rl")]
     commands += [["-m", "pip", "check"], ["-m", "compileall", "-q", "src", "demos", "experiments", "tools"]]
+    commands += [["experiments/evaluate_integrated.py"]]
     records = []
     for index, args in enumerate(commands):
         begun = perf_counter()

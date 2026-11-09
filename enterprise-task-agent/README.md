@@ -1,109 +1,60 @@
-# Enterprise Task Agent — independent AI coursework modules
+# Cross-department enterprise task agent
 
-Artificial Intelligence, IIT Bhubaneswar, Group 2. This repository implements
-Search, CSP, Bayesian Uncertainty, Planning, and MDP/Q-learning for fictional
-employee onboarding. **The five modules are independent.** They read static
-fixtures; none imports another AI module or consumes another module's results.
-There is no integrated agent, frontend, network service, or GenAI component.
+A local Python workbench for simulating employee onboarding and account recovery. Select a case and a scenario to see the records used, the evidence decision, the staff schedule, the action plan, the IT tool calls and the department handoffs. The final report shows whether the requested work completed, was blocked, or needs human review.
 
-## Setup
+## Run on your computer
 
-Use Python 3.11 or later, from this directory:
+From this directory, use Python 3.11+ and an isolated environment. On Windows PowerShell:
 
-```sh
+```powershell
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest -q
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe tools/fetch_model.py
+.\.venv\Scripts\python.exe -m enterprise_agent.app
 ```
 
-Run each demonstration and evaluation separately:
+On Linux or macOS:
 
 ```sh
-python demos/demo_search.py
-python demos/demo_csp.py
-python demos/demo_uncertainty.py
-python demos/demo_planning.py
-python demos/demo_rl.py --episodes 2500 --seed 17
-python experiments/evaluate_search.py
-python experiments/evaluate_csp.py
-python experiments/evaluate_uncertainty.py
-python experiments/evaluate_planning.py
-python experiments/evaluate_rl.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
+.venv/bin/python tools/fetch_model.py
+.venv/bin/python -m enterprise_agent.app
 ```
 
-Scripts resolve data relative to their source files. They also work from another
-working directory after editable installation. For fresh checkouts, the RL demo
-trains its own small table. See individual CLI `--help` and [experiment notes](docs/experiments.md).
+Open [the workbench](http://127.0.0.1:8765). Use `--port 8766` if the default port is occupied. Ctrl+C stops the server. The one-time setup downloads the pinned CPU language model (approximately 139 MB including its tokenizer). A second setup run verifies the files and skips valid downloads. Inference, retrieval, simulation and plotting then work offline. No private key is required.
 
-## Repository
+## Demonstrate the system
 
-```text
-data/                    fabricated employees, documents, tasks, policies, approvals, scenarios
-src/enterprise_agent/    search/ csp/ uncertainty/ planning/ rl/ and file-only IO helper
-demos/                   five separate entry points
-experiments/             five separate reproducible evaluations
-tests/                   correctness, numeric examples, safety and failure cases
-results/                 measured JSON/CSV reports, Q-table and training PNG
-docs/                    models, data dictionary, metrics, limitations, ownership
-tools/                   deterministic fixture generation
+1. Run **Onboarding / Normal** with seed 7. Seven tasks should complete. Inspect the HR evidence origin, the schedule, the Q-policy's verification and execution calls, and Management's report.
+2. Select **Workflow failure**. The primary IT route fails before committing effects. The planner computes a fallback from the observed state. **Staff change** and **Deadline change** demonstrate a fresh schedule after a pre-execution update.
+3. Select **Approval pending** and run with **Await decision**. The schedule is blocked. Choose the simulated director's approval or rejection and run again to see the difference. Each run starts a separate simulation.
+4. Switch to **Account recovery / Normal**. EnterpriseBench ticket 900 supplies the issue. Three tasks triage the ticket, restore the account and record closure. **Conflicting records** requires human verification.
+5. In **Records & directory**, compare keyword/TF-IDF and BFS/DFS. Search for `email account` as IT_ADMIN, then EMPLOYEE. IT-only benchmark tickets are visible only in the IT role view. **Evaluation** shows stored experimental measurements and the RL training curve.
+
+## Data, algorithms and results
+
+The coursework data include 17 fictional employees, 22 documents, seven onboarding tasks and external policy fixtures. The workbench separately indexes 163 original service tickets from the EnterpriseBench paper. The account-recovery tasks, deadlines, simulated approvals and permissions were designed for this project. Source, pinned revision and license are in [dataset provenance](data/enterprisebench/README.md).
+
+The core algorithms are implemented in Python. The coordinator passes permitted retrieval results to categorical Bayes, validated CSP assignments to a uniform-cost STRIPS planner, and planned IT operations to a masked Q-learning policy or rule baseline. A local SmolLM2-135M-Instruct model generates grounded department messages and a manager report. The UI offers simulated roles for a local coursework operator. Each case runs in memory and makes no changes to enterprise accounts or employee records.
+
+| Directory | Contents |
+|---|---|
+| src/enterprise_agent | Five algorithm packages, workflow coordinator, departmental agents and local web app |
+| data | Coursework fixtures, scenarios, model assumptions and EnterpriseBench records |
+| demos, experiments | Standalone algorithm demos and measurements, integrated case evaluation |
+| tests, tools | Regression tests, fixture generator, model installer and validation harness |
+| results | Captured metrics, generated reports, validation logs, Q-table and training curve |
+| docs | Final report, data dictionary, architecture, experiments and contribution mapping |
+
+After setup, activate the environment or use its Python executable for the following commands.
+
+```sh
+python -m pytest -q
+python experiments/evaluate_integrated.py
+python tools/validate_repository.py
 ```
 
-All time values are integer working slots from zero, with exclusive finish times.
-All records and people are fabricated. Reliability, transition and reward values
-are design assumptions. See [data description](data/README.md) and
-[architecture](docs/architecture.md). Permissions and external approval fixtures
-are hard constraints, never inferred from confidence or granted by an algorithm.
+The validation harness also runs each standalone command, e.g. `python demos/demo_csp.py` and `python experiments/evaluate_rl.py`. Replace the suffix with search, csp, uncertainty, planning or rl. The shared entry points remain available for isolated module comparisons. The original CODEX_PROJECT_SPEC.md describes the earlier independent-module stage.
 
-## Modules and progress
-
-| Module | Implemented algorithms | Example input → output | Measured artifacts |
-|---|---|---|---|
-| Search | queue BFS, stack DFS, keyword, manual TF-IDF cosine | EMP-014, HR_MANAGER; equipment approval → accessible people/documents | search_metrics.json |
-| CSP | plain backtracking; MRV + forward checking; independent verifier | normal / approval_pending → SAT / BLOCKED_BY_EXTERNAL_APPROVAL | csp_metrics.json, csp_metrics.csv, csp_assignments.json |
-| Uncertainty | log-space categorical Bayes, origin grouping, freshness | conflicting or missing records → posterior and ACCEPT_EVIDENCE / VERIFY_WITH_AUTHORISED_PERSON | uncertainty_metrics.json |
-| Planning | uniform-cost forward STRIPS, replay, safe parallel layers, replanning | normal / failed primary IT route → valid plan / fallback | planning_metrics.json |
-| RL | finite observable MDP, tabular Q-learning, deterministic rules | local simulated workflow → reward/completion comparison | rl_metrics.json, rl_q_table.json, rl_training.png |
-
-All five implementations, tests, demos, and evaluations are complete; exact current
-measurements are in the generated reports and [experiment documentation](docs/experiments.md).
-No relative performance claim is made without those measured results. Full tests
-and the ten required commands are recorded in `results/validation.json`.
-
-The captured evaluation has zero search leaks and zero RL policy violations.
-TF-IDF Recall@3 is 1.00 on ten labelled queries; Bayesian accepted-case accuracy
-is .96 on 75 accepted cases out of 240. At 2500 episodes per seed, Q-learning
-completes 53.4% of held-out workflows versus 62.0% for rules. These are small
-synthetic measurements, with dispersion and caveats in the module documents.
-
-Sample excerpts from the default demo outputs (full traces are saved in validation logs):
-
-```text
-Search: EMP-014 -> HR_MANAGER via BFS: EMP-014, EMP-007, EMP-002
-Search: payroll salary bank as IT_ADMIN: []
-CSP: normal -> SAT; approval_pending -> BLOCKED_BY_EXTERNAL_APPROVAL
-Uncertainty: two independent fresh official records -> ACCEPT_EVIDENCE
-Uncertainty: no records -> VERIFY_WITH_AUTHORISED_PERSON
-Planning: normal -> SOLVED, 6 actions, cost 6; primary failure -> authorised fallback
-RL: normal -> completed=1, return=102; restricted raw attempt -> blocked, no account created
-```
-
-## Limitations and academic scope
-
-Small synthetic fixtures demonstrate algorithms, not deployment readiness or
-real enterprise calibration. Search is lexical; CSP is exponential; Planning uses
-a small propositional model, not a calendar scheduler; tabular RL uses an observable
-simulation, not a complete partially observable workplace. Successful reasoning
-does not authorise access. Final semester integration and GenAI remain future work.
-Students must review and be able to explain this code before submission.
-
-See [contribution mapping](docs/contributions.md), [contribution guide](CONTRIBUTING.md),
-and each module's write-up for pseudomathematical assumptions, complexity and references.
-Algorithms are implemented locally without solver/planner/RL frameworks. Supporting
-libraries are NumPy (numeric summaries), Matplotlib (plots), and pytest (tests).
-
-References: Russell & Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed.
-(search, CSP, planning, Bayes); Sutton & Barto, *Reinforcement Learning: An Introduction*,
-2nd ed. (tabular Q-learning); Salton & McGill, *Introduction to Modern Information
-Retrieval* (TF-IDF). No external code or dataset was copied; all fixtures are generated here.
+Read the [final report](docs/final_report.md), [architecture](docs/architecture.md), [experiments](docs/experiments.md), [execution record](results/validation.json) and [team responsibilities](docs/contributions.md).

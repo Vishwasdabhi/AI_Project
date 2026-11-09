@@ -13,7 +13,7 @@ Planning: uniform-cost STRIPS forward search; approvals are external facts; fall
     "cost": 6.0,
     "length": 6,
     "explored": 38,
-    "runtime_seconds": 0.0006889000069350004,
+    "runtime_seconds": 0.0011404999531805515,
     "reasons": [],
     "states": [
       [
@@ -395,7 +395,7 @@ Planning: uniform-cost STRIPS forward search; approvals are external facts; fall
     "cost": 0,
     "length": 0,
     "explored": 33,
-    "runtime_seconds": 0.0005370000144466758,
+    "runtime_seconds": 0.0009438999695703387,
     "reasons": [
       "Equipment needs authorised external Finance-route approval; request does not grant it"
     ],
@@ -408,7 +408,7 @@ Planning: uniform-cost STRIPS forward search; approvals are external facts; fall
     "cost": 0,
     "length": 0,
     "explored": 17,
-    "runtime_seconds": 0.00022739998530596495,
+    "runtime_seconds": 0.0004072999581694603,
     "reasons": [
       "Goal unreachable in current action model"
     ],
@@ -476,7 +476,7 @@ Planning: uniform-cost STRIPS forward search; approvals are external facts; fall
       "cost": 4.0,
       "length": 2,
       "explored": 5,
-      "runtime_seconds": 7.20999960321933e-05,
+      "runtime_seconds": 9.870005305856466e-05,
       "reasons": [],
       "states": [
         [

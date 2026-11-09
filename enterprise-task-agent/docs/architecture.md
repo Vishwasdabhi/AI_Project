@@ -1,31 +1,19 @@
-# Deliberately independent architecture
+# Integrated case execution
 
 ```text
-                           Synthetic enterprise data
-                             /    /    |    \    \
-                       Search  CSP  Uncertainty Planning RL
-                          |     |       |         |       |
-                       demo  demo    demo      demo    demo
+Case selection + simulated role
+    → permitted record retrieval + directory lookup
+    → Bayesian claim assessment → reviewer if confidence is insufficient
+    → CSP schedule and independent constraint checker
+    → staff-bound STRIPS plan and replay verifier
+    → simulated action effects; guarded IT operation via MDP + selected policy
+    → department messages → manager report and case ledger
 ```
 
-Arrows mean read-only static fixture access, **not intermodule information flow**.
-Each directory under `src/enterprise_agent` implements its own model and algorithm.
-There are no imports, calls, output dependencies, coordinator, API or shared
-decision engine among the five AI modules. `enterprise_agent.io` only loads JSON
-and locates/writes files. Root package import executes no algorithms.
+Each run loads fresh inputs. The coordinator in workflow.py owns the case. The original five algorithm packages expose independently testable interfaces. The HTTP handler in app.py serves only the UI assets and explicit read/simulation endpoints on loopback.
 
-Each module has its own demo, experiments, tests and outputs. CLI modules contain
-their own evaluation drivers. `tools/validate_repository.py` invokes commands and
-records their exit codes; it neither reads decisions nor chains module outputs.
-The import-boundary test checks all module source files using AST inspection.
+The selected workflow determines the tasks and evidence it needs. Record search filters roles before scoring. Bayes consumes observations derived from the permitted records. A low-confidence decision stops the run and identifies the reviewer from the directory. CSP checks approval provenance, roles, occupied slots, dependencies, deadlines and budget. A simulated external director response is scoped to the selected pending case and checked by the CSP.
 
-The same incoming EMP-017, tasks, roles, source IDs, and working-slot vocabulary
-make the separate demonstrations comparable. Models intentionally answer different
-questions: a directory path does not grant access; Bayesian belief does not approve
-expenditure; the planner's resource layers do not claim CSP staff/time feasibility;
-an RL simulation is not executing a live business workflow.
+An accepted allocation binds the actor and exclusive resource of each planning action. Preconditions encode completed predecessors, permissions, approval keys and route availability. Each effect records one completed task. Uniform-cost search chooses a route, then the verifier replays actions in scheduled finish order. The planner can reuse the prefix after a primary route failure. A staff or deadline update observed before execution triggers CSP and planning again.
 
-Final-semester integration and a GenAI component remain future coursework. Neither
-is implemented or claimed as complete here. The five completed independent modules
-cover the requested mid-stage deliverable, including the optional-for-evaluation
-Planning module.
+At the protected IT step the coordinator supplies the assigned actor, upstream verification, budget and external approval to the MDP. The policy can verify, execute or hand off. Only simulated success commits the planned effect. Department agents receive their own event facts and predecessor messages. Management receives the departmental summaries and verified outcome. The model has no mutation tool. The ledger is the authoritative run record.

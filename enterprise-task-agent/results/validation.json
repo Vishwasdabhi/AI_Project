@@ -11,80 +11,86 @@
     {
       "command": "python -m pytest -q",
       "exit_code": 0,
-      "runtime_seconds": 0.973421500006225,
+      "runtime_seconds": 9.296267000027001,
       "log": "results/validation_logs/00_-q.txt"
     },
     {
       "command": "python demos/demo_search.py",
       "exit_code": 0,
-      "runtime_seconds": 0.17570679998607375,
+      "runtime_seconds": 0.387611799989827,
       "log": "results/validation_logs/01_demo_search.txt"
     },
     {
       "command": "python demos/demo_csp.py",
       "exit_code": 0,
-      "runtime_seconds": 0.13820790001773275,
+      "runtime_seconds": 0.17937209992669523,
       "log": "results/validation_logs/02_demo_csp.txt"
     },
     {
       "command": "python demos/demo_uncertainty.py",
       "exit_code": 0,
-      "runtime_seconds": 0.12737999999080785,
+      "runtime_seconds": 0.17749269993510097,
       "log": "results/validation_logs/03_demo_uncertainty.txt"
     },
     {
       "command": "python demos/demo_planning.py",
       "exit_code": 0,
-      "runtime_seconds": 0.14476649998687208,
+      "runtime_seconds": 0.19286800001282245,
       "log": "results/validation_logs/04_demo_planning.txt"
     },
     {
       "command": "python demos/demo_rl.py",
       "exit_code": 0,
-      "runtime_seconds": 0.3086473000003025,
+      "runtime_seconds": 0.36993360007181764,
       "log": "results/validation_logs/05_demo_rl.txt"
     },
     {
       "command": "python experiments/evaluate_search.py",
       "exit_code": 0,
-      "runtime_seconds": 0.22906639997381717,
+      "runtime_seconds": 0.25429960002657026,
       "log": "results/validation_logs/06_evaluate_search.txt"
     },
     {
       "command": "python experiments/evaluate_csp.py",
       "exit_code": 0,
-      "runtime_seconds": 0.15674800000851974,
+      "runtime_seconds": 0.4735670000081882,
       "log": "results/validation_logs/07_evaluate_csp.txt"
     },
     {
       "command": "python experiments/evaluate_uncertainty.py",
       "exit_code": 0,
-      "runtime_seconds": 0.1390028000168968,
+      "runtime_seconds": 0.3768258000491187,
       "log": "results/validation_logs/08_evaluate_uncertainty.txt"
     },
     {
       "command": "python experiments/evaluate_planning.py",
       "exit_code": 0,
-      "runtime_seconds": 0.14789950000704266,
+      "runtime_seconds": 0.2350384999299422,
       "log": "results/validation_logs/09_evaluate_planning.txt"
     },
     {
       "command": "python experiments/evaluate_rl.py",
       "exit_code": 0,
-      "runtime_seconds": 2.5546662000124343,
+      "runtime_seconds": 4.794774499954656,
       "log": "results/validation_logs/10_evaluate_rl.txt"
     },
     {
       "command": "python -m pip check",
       "exit_code": 0,
-      "runtime_seconds": 0.726346299983561,
+      "runtime_seconds": 1.9810378999682143,
       "log": "results/validation_logs/11_check.txt"
     },
     {
       "command": "python -m compileall -q src demos experiments tools",
       "exit_code": 0,
-      "runtime_seconds": 0.1577380000089761,
+      "runtime_seconds": 0.25838540005497634,
       "log": "results/validation_logs/12_tools.txt"
+    },
+    {
+      "command": "python experiments/evaluate_integrated.py",
+      "exit_code": 0,
+      "runtime_seconds": 7.390094499918632,
+      "log": "results/validation_logs/13_evaluate_integrated.txt"
     }
   ],
   "all_passed": true

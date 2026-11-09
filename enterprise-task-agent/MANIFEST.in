@@ -5,3 +5,5 @@ recursive-include demos *.py
 recursive-include experiments *.py
 recursive-include tests *.py
 recursive-include tools *.py
+include data/enterprisebench/LICENSE
+recursive-include src/enterprise_agent/ui *.html *.js *.css

@@ -1,12 +1,11 @@
-# Reproducing the independent experiments
+# Reproducing the experiments
 
 Install with `python -m pip install -e ".[dev]"` in a fresh Python 3.11+ virtual
-environment. Runtime uses only local synthetic files; installation may download
-ordinary dependencies. No demo or experiment needs an online account/API/service.
-The five experiment scripts are independent entry points. No module reads
-another module's output. `python tools/validate_repository.py` is only a command
-test harness: it runs pytest and all ten required commands, captures stdout/stderr,
-and exits nonzero if any command fails.
+environment and run `python tools/fetch_model.py` once. Runtime uses local data
+and model weights. The original five experiments isolate the algorithm cores.
+`python experiments/evaluate_integrated.py` exercises the end-to-end simulation.
+`python tools/validate_repository.py` checks both levels, saves logs and exits
+nonzero on command failure.
 
 | Command | Inputs / size / randomness | Captured result |
 |---|---|---|
@@ -15,6 +14,7 @@ and exits nonzero if any command fails.
 | `python experiments/evaluate_uncertainty.py` | 240 cases, seed 23, threshold .90, half life 180 days, fixed as_of 2026-10-23 | uncertainty_dataset.json, uncertainty_metrics.json |
 | `python experiments/evaluate_planning.py` | 6 scenario statuses + observed-failure replanning; deterministic UCS | planning_metrics.json |
 | `python experiments/evaluate_rl.py` | 5 × 2500 training episodes, 5 × 200 held-out evaluation episodes for each policy | rl_metrics.json, rl_q_table.json, rl_training_returns.json, rl_training.png |
+| `python experiments/evaluate_integrated.py` | Two workflows × twelve scenarios × two policies, seed 7, plus two generated reports | integrated_metrics.json |
 
 RL defaults can be changed without editing source:
 `python experiments/evaluate_rl.py --episodes 10000 --eval-episodes 500`.

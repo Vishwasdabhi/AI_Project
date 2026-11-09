@@ -508,7 +508,7 @@
   "graph": {
     "bfs": {
       "edges": 2,
-      "mean_runtime_seconds": 3.3339991932734846e-06,
+      "mean_runtime_seconds": 3.5239965654909612e-06,
       "path": [
         "EMP-014",
         "EMP-007",
@@ -519,7 +519,7 @@
     },
     "dfs": {
       "edges": 2,
-      "mean_runtime_seconds": 2.1480047143995763e-06,
+      "mean_runtime_seconds": 2.3159920237958433e-06,
       "path": [
         "EMP-014",
         "EMP-007",

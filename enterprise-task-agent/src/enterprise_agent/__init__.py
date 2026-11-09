@@ -1,1 +1,1 @@
-"""Independent coursework algorithms; intentionally no cross-module coordinator."""
+"""Enterprise coursework algorithms and integrated local workflow simulation."""

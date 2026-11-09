@@ -35,7 +35,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [],
     "nodes": 7,
     "backtracks": 0,
-    "runtime_seconds": 0.00043470002128742635
+    "runtime_seconds": 0.00044650002382695675
   },
   "unavailable_staff": {
     "status": "UNSAT",
@@ -45,7 +45,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.00010370000381954014
+    "runtime_seconds": 0.00010810000821948051
   },
   "resource_competition": {
     "status": "UNSAT",
@@ -55,7 +55,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 1,
     "backtracks": 1,
-    "runtime_seconds": 3.819999983534217e-05
+    "runtime_seconds": 4.3199979700148106e-05
   },
   "approval_pending": {
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
@@ -65,7 +65,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.479999627918005e-05
+    "runtime_seconds": 1.610000617802143e-05
   },
   "approval_rejected": {
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
@@ -75,7 +75,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.9799976143985987e-05
+    "runtime_seconds": 1.6499892808496952e-05
   },
   "insufficient_budget": {
     "status": "UNSAT",
@@ -85,7 +85,7 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.650000922381878e-05
+    "runtime_seconds": 1.8700025975704193e-05
   },
   "impossible_deadline": {
     "status": "UNSAT",
@@ -95,6 +95,6 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     ],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 7.529999129474163e-05
+    "runtime_seconds": 8.210004307329655e-05
   }
 }

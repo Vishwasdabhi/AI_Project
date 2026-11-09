@@ -17,5 +17,6 @@ was produced with Codex assistance; students should review and explain it.
 | 8 | Q-learning, rule baseline, paired evaluation and training plots |
 
 All members share fixture-assumption review, safety regression testing and
-documentation. This map does not introduce incompatible mini-projects or runtime
-integration. Eventual integrated-project and GenAI ownership is future work.
+documentation. The integrated coordinator, departmental agents, UI, evaluation,
+and final report were implemented with Codex assistance. Individual student
+ownership of these deliverables remains for the team to record.
