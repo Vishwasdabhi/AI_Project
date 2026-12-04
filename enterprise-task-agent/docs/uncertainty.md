@@ -45,3 +45,23 @@ Brier is the sum of squared category errors (binary range [0,2]), not the
 single-positive-category convention. There is no real-world calibration claim:
 generating and evaluating against one synthetic source model favours that model.
 Reference: Bayes' rule and discrete probabilistic reasoning, Russell & Norvig.
+
+## In the integrated system: obtaining more evidence
+
+The HR agent first assesses the document repository (stage 1). If the posterior is below the
+threshold it consults a second, independently maintained source, the HR system of record
+(`data/hr_system.json`, readable by HR roles only), and re-runs inference over both stages.
+Only if that source is unavailable or the posterior is still too low does the manager route the
+case to a reviewer found by directory search.
+
+| Scenario | Stage 1 (documents) | Stage 2 (HR system) | Outcome |
+|---|---|---|---|
+| normal | official record + consistent old email, accepted | not needed | proceed |
+| conflicting_records | recent official slot 2 vs stale email slot 4: 0.962, accepted with conflict | not needed | proceed; IT re-verifies |
+| outdated_records | stale official record and stale email: below threshold | current record: 0.974 | proceed |
+| missing_records | no records: 0.5 | no entry | reviewer |
+
+For account recovery the IT agent assesses the ticket; there is no second source, so a
+conflicting counter-report or a missing ticket goes to a reviewer, and a ticket that does not
+describe an account-access problem (for example a VPN fault) is routed to a reviewer instead of
+being recovered.

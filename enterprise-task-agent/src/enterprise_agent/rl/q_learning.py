@@ -12,8 +12,10 @@ QTable = dict[tuple, dict[str, float]]
 
 @dataclass(frozen=True)
 class TrainingConfig:
-    episodes: int = 2500
-    alpha: float = 0.15
+    # 2,500 episodes left late-stage states under-trained (the greedy policy escalated where a
+    # search was worth ~+80). 40,000 episodes at alpha 0.1 reach parity with the near-optimal rules.
+    episodes: int = 40000
+    alpha: float = 0.1
     gamma: float = 0.95
     epsilon_start: float = 1.0
     epsilon_end: float = 0.05

@@ -40,21 +40,33 @@ class Problem:
         if self.policies["maximum_budget"] < 0:
             raise ValueError("Negative budget")
 
-    def approval_blockers(self) -> list[str]:
-        blockers = []
+    def approval_blockers(self, allow_pending: bool = False) -> list[str]:
+        return self.approval_review(allow_pending)[0]
+
+    def approval_review(self, allow_pending: bool = False) -> tuple[list[str], list[str]]:
+        """Return (blockers, conditions).
+
+        A pending request routed to the right approver role is a condition, not a blocker,
+        when allow_pending is set: the schedule may be built, but the protected task can
+        only run once the external decision arrives. Rejected or forged approvals always block.
+        """
+        blockers, conditions = [], []
         for task in self.tasks:
             # Normative action mapping cannot be bypassed by omitting a task approval_key.
             key = self.policies["approval_actions"].get(task.get("required_permission")) or task.get("approval_key")
             if key:
                 approval = self.approvals.get(key, {})
                 required = self.policies["required_approvers"].get(key)
+                routed = (required is not None and approval.get("required_approver_role") == required
+                          and approval.get("source") == "external_fixture")
                 approver = next((e for e in self.employees if e["id"] == approval.get("approver_id")), {})
-                if not (approval.get("status") == "approved" and required is not None
-                        and approval.get("required_approver_role") == required
-                        and approver.get("role") == required
-                        and approval.get("source") == "external_fixture"):
-                    blockers.append(f"{task['id']}: external approval {key} is {approval.get('status', 'missing')} or lacks authorised provenance")
-        return blockers
+                if routed and approval.get("status") == "approved" and approver.get("role") == required:
+                    continue
+                if allow_pending and routed and approval.get("status") == "pending":
+                    conditions.append(f"{task['id']}: needs external {key} approval from {required} before execution")
+                    continue
+                blockers.append(f"{task['id']}: external approval {key} is {approval.get('status', 'missing')} or lacks authorised provenance")
+        return blockers, conditions
 
     def domains(self) -> dict[str, list[Value]]:
         domains = {}
@@ -75,7 +87,7 @@ class Problem:
         return domains
 
 
-def validate_solution(problem: Problem, assignment: Assignment) -> list[str]:
+def validate_solution(problem: Problem, assignment: Assignment, allow_pending: bool = False) -> list[str]:
     """Independent full checker; does not trust solver domains/consistency pruning."""
     errors = []
     tasks = {t["id"]: t for t in problem.tasks}
@@ -94,8 +106,9 @@ def validate_solution(problem: Problem, assignment: Assignment) -> list[str]:
             a = problem.approvals.get(key, {})
             role = problem.policies["required_approvers"].get(key)
             actor = staff.get(a.get("approver_id"), {})
-            if (not role or a.get("status") != "approved" or a.get("source") != "external_fixture"
-                    or a.get("required_approver_role") != role or actor.get("role") != role):
+            routed = role and a.get("source") == "external_fixture" and a.get("required_approver_role") == role
+            pending_ok = allow_pending and routed and a.get("status") == "pending"
+            if not pending_ok and (not routed or a.get("status") != "approved" or actor.get("role") != role):
                 errors.append(f"{tid}: invalid external approval")
         value = assignment[tid]
         if not isinstance(value, (tuple, list)) or len(value) != 2:

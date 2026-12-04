@@ -195,7 +195,7 @@
               "id": "DOC-007",
               "rank": 3,
               "score": 1.0,
-              "snippet": "Employee joining date slot 4 old provisional onboarding message.",
+              "snippet": "Employee EMP-017 joining date slot 2 old provisional onboarding message.",
               "title": "Joining date old email"
             }
           ]
@@ -334,7 +334,7 @@
             {
               "id": "DOC-020",
               "rank": 3,
-              "score": 0.13392155251380267,
+              "score": 0.13719065857745824,
               "snippet": "EMP-017 onboarding HR finance desk IT account equipment checklist.",
               "title": "Incoming employee checklist"
             }
@@ -362,7 +362,7 @@
             {
               "id": "DOC-020",
               "rank": 3,
-              "score": 0.1271868073452242,
+              "score": 0.1302915142075973,
               "snippet": "EMP-017 onboarding HR finance desk IT account equipment checklist.",
               "title": "Incoming employee checklist"
             }
@@ -418,7 +418,7 @@
             {
               "id": "DOC-020",
               "rank": 3,
-              "score": 0.10325386468029746,
+              "score": 0.1057743539427516,
               "snippet": "EMP-017 onboarding HR finance desk IT account equipment checklist.",
               "title": "Incoming employee checklist"
             }
@@ -508,7 +508,7 @@
   "graph": {
     "bfs": {
       "edges": 2,
-      "mean_runtime_seconds": 3.5239965654909612e-06,
+      "mean_runtime_seconds": 2.3799800328561107e-06,
       "path": [
         "EMP-014",
         "EMP-007",
@@ -519,7 +519,7 @@
     },
     "dfs": {
       "edges": 2,
-      "mean_runtime_seconds": 2.3159920237958433e-06,
+      "mean_runtime_seconds": 1.3765399307885672e-06,
       "path": [
         "EMP-014",
         "EMP-007",

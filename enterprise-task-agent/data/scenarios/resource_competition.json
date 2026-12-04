@@ -489,7 +489,8 @@
         "required_permission": "verify_hr",
         "approval_key": null,
         "cost": 0,
-        "deadline_slot": 1
+        "deadline_slot": 1,
+        "feature": null
       },
       {
         "id": "T-HR-03",
@@ -504,7 +505,8 @@
         "required_permission": "verify_hr",
         "approval_key": null,
         "cost": 0,
-        "deadline_slot": 1
+        "deadline_slot": 1,
+        "feature": null
       }
     ]
   }

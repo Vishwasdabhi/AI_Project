@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 from .io import ROOT, read_json
-from .workflow import run_case, search, SCENARIOS, WORKFLOWS
+from .request import DEFAULT_REQUESTS
+from .workflow import NOT_APPLICABLE, run_case, search, SCENARIOS, WORKFLOWS
 
 STATIC = Path(__file__).with_name("ui")
 
@@ -34,15 +35,18 @@ class Handler(BaseHTTPRequestHandler):
                 name, mime = assets[url.path]
                 return self.reply((STATIC / name).read_bytes(), mime)
             if url.path == "/api/options":
-                return self.reply(dict(cases=WORKFLOWS, scenarios=SCENARIOS,
+                return self.reply(dict(cases=WORKFLOWS, scenarios=SCENARIOS, requests=DEFAULT_REQUESTS,
+                                       not_applicable={k: list(v) for k, v in NOT_APPLICABLE.items()},
                                        roles=list(read_json(ROOT / "data/policies.json")["role_permissions"])))
             if url.path == "/api/run":
                 seed = int(p.get("seed", "7"))
                 if p.get("solver", "mrv") not in ("mrv", "plain"):
                     raise ValueError("Unknown solver")
-                return self.reply(run_case(p.get("case", "onboarding"), p.get("scenario", "normal"),
+                text = p.get("request", "").strip()[:1000]
+                return self.reply(run_case(None if text else p.get("case", "onboarding"), p.get("scenario", "normal"),
                                            p.get("policy", "q_learning"), seed, improved=p.get("solver") != "plain",
-                                           external_decision=p.get("decision") or None))
+                                           external_decision=p.get("decision") or None, request=text or None,
+                                           requester_role=p.get("requester") or None))
             if url.path == "/api/search":
                 return self.reply(search(p.get("q", "")[:500], p.get("role", "IT_ADMIN"),
                                          p.get("method", "tfidf"), p.get("graph", "bfs")))

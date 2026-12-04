@@ -50,3 +50,22 @@ space/time, scanning actions per state and maintaining a heap. This small
 propositional model lacks uncertainty, negative preconditions and temporal actions.
 No planner library is used. Reference: classical planning and uniform-cost search,
 Russell & Norvig.
+
+## In the integrated system
+
+The integrated coordinator does not use `onboarding_problem`; it builds actions from the CSP
+allocation (`integration.bind_plan`). Each task becomes an action bound to its assigned actor,
+with that actor as an exclusive resource. Only the requested subtasks appear. The IT routing
+task has primary (cost 1) and fallback (cost 3) variants. A final "Prepare final report" action
+by Management requires every task to be done, so the goal includes the report.
+
+An approved key is an initial fact. A pending key (allowed by the CSP as a condition) is not:
+its task is planned without an approval precondition, and the authority check moves to
+execution, where the MDP policy must observe an approved external decision before the effect
+commits. The plan is executed in CSP finish-slot order and replayed against preconditions
+before execution.
+
+Replanning happens in three situations: a primary route failure during execution (search
+again from the observed state), a staff member becoming unavailable before execution, and a
+tighter deadline before execution (the last two re-run the CSP first). In the
+`deadline_change` scenario T-ADM-02 must finish by slot 2, which moves it from slot 3 to slot 1.

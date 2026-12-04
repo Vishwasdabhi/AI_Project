@@ -11,6 +11,10 @@ from enterprise_agent.io import ROOT, load_data, read_json, save_json
 from .baseline import rule_policy
 from .environment import Action, State, WorkflowEnv
 from .q_learning import TrainingConfig, greedy, portable_table, train
+from .value_iteration import optimal_policy
+
+# Shifted environment used to test adaptation: record search mostly fails.
+SHIFTED_SEARCH_SUCCESS = 0.1
 
 
 def rollout(env: WorkflowEnv, policy: Callable[[State], Action], seed: int, trace: bool = False) -> dict:
@@ -54,7 +58,7 @@ def evaluate_policy(env: WorkflowEnv, policy: Callable[[State], Action], seeds: 
     return metrics
 
 
-def demo(episodes: int = 2500, seed: int = 17, *, training_options: dict | None = None) -> dict:
+def demo(episodes: int = TrainingConfig.episodes, seed: int = 17, *, training_options: dict | None = None) -> dict:
     model = read_json(ROOT / "data" / "mdp_model.json")
     env = WorkflowEnv.from_data(load_data(), model, distribution=True)
     options = dict(max_steps=model["horizon"])
@@ -78,40 +82,53 @@ def demo(episodes: int = 2500, seed: int = 17, *, training_options: dict | None 
     return result
 
 
-def evaluate(episodes: int = 2500, eval_episodes: int = 200, *, training_options: dict | None = None) -> dict:
+def evaluate(episodes: int = TrainingConfig.episodes, eval_episodes: int = 200, *, training_options: dict | None = None) -> dict:
     if eval_episodes <= 0:
         raise ValueError("Evaluation episodes must be positive")
     model = read_json(ROOT / "data" / "mdp_model.json")
     training_seeds = [17, 29, 41, 53, 67]
     options = dict(max_steps=model["horizon"])
     options.update(training_options or {})
-    runs, curves, final_table = [], [], {}
+    shifted_model = dict(model, search_success=SHIFTED_SEARCH_SUCCESS)
+    policies = ("q_learning", "rules", "optimal")
+    runs, shifted_runs, curves, final_table = [], [], [], {}
     for run_index, seed in enumerate(training_seeds):
-        env = WorkflowEnv.from_data(load_data(), model, distribution=True)
-        config = TrainingConfig(episodes=episodes, seed=seed, **options)
-        table, curve = train(env, config)
-        curves.append(curve)
         # Same reset seeds and initial/transition distribution, no updates in evaluation.
         evaluation_seeds = [100000 + run_index * 1000 + i for i in range(eval_episodes)]
-        q_metrics = evaluate_policy(env, lambda s: greedy(table, s), evaluation_seeds)
-        rules = evaluate_policy(env, rule_policy, evaluation_seeds)
-        runs.append(dict(training=asdict(config), evaluation_seeds=evaluation_seeds,
-                         q_learning=q_metrics, rules=rules))
-        if run_index == 0:
-            final_table = table
-    aggregate = {}
-    for policy in ("q_learning", "rules"):
-        aggregate[policy] = {metric: dict(mean=mean(r[policy][metric] for r in runs),
-                                         std_across_runs=pstdev(r[policy][metric] for r in runs))
-                             for metric in runs[0][policy] if metric != "episodes"}
+        for env_model, rows in ((model, runs), (shifted_model, shifted_runs)):
+            env = WorkflowEnv.from_data(load_data(), env_model, distribution=True)
+            config = TrainingConfig(episodes=episodes, seed=seed, **options)
+            table, curve = train(env, config)
+            row = dict(training=asdict(config), evaluation_seeds=evaluation_seeds,
+                       q_learning=evaluate_policy(env, lambda s: greedy(table, s), evaluation_seeds),
+                       rules=evaluate_policy(env, rule_policy, evaluation_seeds),
+                       optimal=evaluate_policy(env, optimal_policy(env, config.gamma), evaluation_seeds))
+            rows.append(row)
+            if env_model is model:
+                curves.append(curve)
+                if run_index == 0:
+                    final_table = table
+
+    def summarise(rows: list[dict]) -> dict:
+        return {policy: {metric: dict(mean=mean(r[policy][metric] for r in rows),
+                                      std_across_runs=pstdev(r[policy][metric] for r in rows))
+                         for metric in rows[0][policy] if metric != "episodes"} for policy in policies}
+    aggregate = summarise(runs)
+    shifted = dict(search_success=SHIFTED_SEARCH_SUCCESS, aggregate=summarise(shifted_runs), runs=shifted_runs,
+                   note="Each policy is retrained on the shifted environment; the rules are unchanged.")
     result = dict(training_seeds=training_seeds, episodes_per_training_run=episodes,
                   evaluation_episodes_per_run=eval_episodes, aggregate=aggregate, runs=runs,
-                  model=model, action_mask="Identical legal mask in training and both evaluations; raw safety probes are separate")
+                  shifted_environment=shifted, model=model,
+                  optimal="Exact backward induction over the explicit kernel; an upper bound, not a learner",
+                  action_mask="Identical legal mask in training and all evaluations; raw safety probes are separate")
     save_json("rl_metrics.json", result)
     save_json("rl_q_table.json", dict(training=runs[0]["training"], model=model, rows=portable_table(final_table)))
-    save_json("rl_training_returns.json", dict(seeds=training_seeds, returns=curves))
+    # Raw returns are 200k floats at the default budget; store 100-episode block means instead.
+    block = 100
+    save_json("rl_training_returns.json", dict(seeds=training_seeds, block_size=block, block_mean_returns=[
+        [mean(curve[i:i + block]) for i in range(0, len(curve), block)] for curve in curves]))
     plot_curves(curves, training_seeds)
-    print(json.dumps(dict(aggregate=aggregate, episodes_per_training_run=episodes,
+    print(json.dumps(dict(aggregate=aggregate, shifted_environment=shifted["aggregate"], episodes_per_training_run=episodes,
                          evaluation_episodes_per_run=eval_episodes, seeds=training_seeds), indent=2))
     return result
 
@@ -156,11 +173,11 @@ def _render_plot(curves: list[list[float]], seeds: list[int]) -> None:
 
 def main(evaluation: bool = False) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--episodes", type=int, default=2500)
+    parser.add_argument("--episodes", type=int, default=TrainingConfig.episodes)
     parser.add_argument("--seed", type=int, default=17, help="Demo training seed; evaluation uses five recorded seeds")
     parser.add_argument("--evaluate", action="store_true", default=evaluation)
     parser.add_argument("--eval-episodes", type=int, default=200)
-    parser.add_argument("--alpha", type=float, default=0.15)
+    parser.add_argument("--alpha", type=float, default=TrainingConfig.alpha)
     parser.add_argument("--gamma", type=float, default=0.95)
     parser.add_argument("--epsilon-start", type=float, default=1.0)
     parser.add_argument("--epsilon-end", type=float, default=0.05)

@@ -13,7 +13,7 @@
       "cost": 6.0,
       "length": 6,
       "explored": 38,
-      "runtime_seconds": 0.0007579000666737556,
+      "runtime_seconds": 0.0005356100000426522,
       "reasons": []
     },
     "approval_pending": {
@@ -22,7 +22,7 @@
       "cost": 0,
       "length": 0,
       "explored": 33,
-      "runtime_seconds": 0.0005681000184267759,
+      "runtime_seconds": 0.0004044620000058785,
       "reasons": [
         "Equipment needs authorised external Finance-route approval; request does not grant it"
       ]
@@ -33,7 +33,7 @@
       "cost": 0,
       "length": 0,
       "explored": 33,
-      "runtime_seconds": 0.0009568000677973032,
+      "runtime_seconds": 0.0004041029997097212,
       "reasons": [
         "Equipment needs authorised external Finance-route approval; request does not grant it"
       ]
@@ -44,7 +44,7 @@
       "cost": 0,
       "length": 0,
       "explored": 17,
-      "runtime_seconds": 0.00026920007076114416,
+      "runtime_seconds": 0.00019005800004379125,
       "reasons": [
         "Budget insufficient"
       ]
@@ -55,7 +55,7 @@
       "cost": 0,
       "length": 0,
       "explored": 17,
-      "runtime_seconds": 0.0004121999954804778,
+      "runtime_seconds": 0.00016808899999887217,
       "reasons": [
         "Goal unreachable in current action model"
       ]
@@ -73,7 +73,7 @@
       "cost": 8.0,
       "length": 6,
       "explored": 38,
-      "runtime_seconds": 0.0006640000501647592,
+      "runtime_seconds": 0.0007721800002400414,
       "reasons": []
     }
   },

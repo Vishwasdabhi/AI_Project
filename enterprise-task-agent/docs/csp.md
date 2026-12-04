@@ -52,3 +52,12 @@ consume space. Fixed costs, integer slots, one staff member per task and no
 preemption are modelling limitations. `csp_assignments.json` contains full solutions
 and explanations; `csp_metrics.json`/CSV hold comparisons. Reference: Russell &
 Norvig, CSP/backtracking, MRV and forward checking.
+
+## Pending approvals in the integrated system
+
+`solve(problem, improved, allow_pending=True)` treats a pending approval as a **condition**
+when it is routed to the required approver role with external provenance: the schedule is
+built and `SolveResult.conditions` lists what must be obtained before the protected task runs.
+Rejected, missing or misrouted approvals still block. `validate_solution(..., allow_pending=True)`
+applies the same rule. The standalone demos and experiments keep the default strict behaviour,
+where any non-approved key blocks.

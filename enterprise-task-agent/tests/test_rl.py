@@ -148,3 +148,27 @@ def test_insufficient_budget_blocks_even_with_permission_and_approval(env):
 def test_pointless_verification_has_no_bonus(env):
     state = replace(env.reset(1), document_status="present", permission=False)
     assert all(o.reward < 0 for o in env.transitions(state, Action.VERIFY_RECORD))
+
+
+def test_exact_optimum_bounds_both_policies(env):
+    from enterprise_agent.rl.value_iteration import optimal_policy
+    seeds = list(range(300))
+    best = evaluate_policy(env, optimal_policy(env), seeds)
+    rules = evaluate_policy(env, rule_policy, seeds)
+    assert best["policy_violations"] == 0
+    # The optimum maximises expected return; on a finite sample allow a small margin.
+    assert best["cumulative_reward"] >= rules["cumulative_reward"] - 1.0
+
+
+def test_learning_adapts_where_fixed_rules_do_not():
+    from enterprise_agent.rl.value_iteration import optimal_policy
+    model = read_json(ROOT / "data" / "mdp_model.json")
+    model["search_success"] = 0.1
+    shifted = WorkflowEnv.from_data(load_data(), model, distribution=True)
+    table, _ = train(shifted, TrainingConfig(episodes=20000, seed=3))
+    seeds = list(range(200000, 200300))
+    learned = evaluate_policy(shifted, lambda s: greedy(table, s), seeds)
+    rules = evaluate_policy(shifted, rule_policy, seeds)
+    best = evaluate_policy(shifted, optimal_policy(shifted), seeds)
+    assert learned["cumulative_reward"] > rules["cumulative_reward"] + 10
+    assert learned["cumulative_reward"] == pytest.approx(best["cumulative_reward"], abs=3)

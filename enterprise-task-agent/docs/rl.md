@@ -1,7 +1,7 @@
 # MDP and reinforcement learning
 
-Run `python demos/demo_rl.py --episodes 2500 --seed 17` (fresh local training) or
-`python experiments/evaluate_rl.py --episodes 2500 --eval-episodes 200`.
+Run `python demos/demo_rl.py --seed 17` (fresh local training) or
+`python experiments/evaluate_rl.py --eval-episodes 200`.
 Longer training is optional; default evaluation trains five independent agents.
 No solver/RL framework or another AI module participates.
 
@@ -59,8 +59,8 @@ actions; zero attempts under a mask is not evidence that unconstrained policies
 would learn compliance.
 
 Tabular update is `Q(s,a) += alpha * (r + gamma * max_legal Q(s',a') - Q(s,a))`.
-Termination **and truncation** remove the bootstrap term. Defaults: alpha 0.15,
-gamma 0.95, epsilon linearly decaying 1.0 to 0.05, 2500 episodes, max 10 steps.
+Termination **and truncation** remove the bootstrap term. Defaults: alpha 0.10,
+gamma 0.95, epsilon linearly decaying 1.0 to 0.05, 40,000 episodes, max 10 steps.
 CLI flags `--alpha`, `--gamma`, `--epsilon-start`, `--epsilon-end`, `--max-steps`,
 `--episodes`, and demo `--seed` configure these without source edits. The training
 step bound must cover the environment's finite horizon, which guarantees every
@@ -76,33 +76,52 @@ makes the workflow unrecoverable. Training/evaluation distributions are identica
 but episode seeds are disjoint: documents missing/present/conflict 0.5/0.3/0.2;
 initial approval approved/pending/rejected 0.25/0.60/0.15; permission probability
 0.92; 10% short horizons of 3, otherwise 10. Initial approvals are sampled external
-fixture outcomes, not grants by a policy. Fixed scenario demos override these
-initial distributions; the failure demo changes search success to 0.1.
+fixture outcomes, not grants by a policy.
 
-Five training seeds 17,29,41,53,67 each evaluate 200 episodes. Both policies get the
-same independently held-out reset seeds per run (100000 + run_index*1000 + episode).
-`results/rl_metrics.json` preserves them, all parameters and per-run/aggregate
-statistics. Dispersion below is population SD across run means, not confidence intervals.
+**Exact optimum.** Because the kernel is explicit, `value_iteration.py` computes the
+optimal masked policy by memoised backward induction (every step consumes time, so
+the recursion is acyclic). It is an evaluation upper bound; the learner never sees it.
 
-| Metric | Q-learning | Rules |
-|---|---:|---:|
-| Completion percentage | 53.4 ± 4.21 | 62.0 ± 3.07 |
-| Mean return | 47.827 ± 3.951 | 56.203 ± 2.943 |
-| Calls / episode | 3.158 ± 0.247 | 3.587 ± 0.122 |
-| Approval requests / episode | 0.449 ± 0.063 | 0.515 ± 0.044 |
-| Invalid / unauthorised attempts | 0 / 0 | 0 / 0 |
-| Actual policy violations | 0 | 0 |
+Five training seeds 17,29,41,53,67 each evaluate 200 episodes. All policies get the
+same held-out reset seeds per run (100000 + run_index*1000 + episode).
+Dispersion below is population SD across run means, not confidence intervals.
 
-Q-learning **does not beat the baseline** in this small default run. It often
-escalates earlier, lowering calls but losing completions/reward; limited exploration
-and sparse late-stage states are plausible causes, not proven causal measurements.
-More episodes or tuned schedules could change results and must be evaluated again.
-This simple environment gives the handcrafted rules strong domain information.
-Five synthetic runs do not establish operational reliability or generalisation.
+| Metric | Q-learning | Rules | Optimum |
+|---|---:|---:|---:|
+| Completion percentage | 61.0 ± 2.59 | 62.0 ± 3.07 | 62.0 ± 3.07 |
+| Mean return | 55.45 ± 2.32 | 56.20 ± 2.94 | 56.45 ± 2.87 |
+| Calls / episode | 3.47 ± 0.13 | 3.59 ± 0.12 | 3.58 ± 0.13 |
+| Approval requests / episode | 0.50 ± 0.04 | 0.52 ± 0.04 | 0.54 ± 0.04 |
+| Invalid / unauthorised attempts | 0 / 0 | 0 / 0 | 0 / 0 |
+| Actual policy violations | 0 | 0 | 0 |
 
-Training curve: `rl_training.png`, raw returns: `rl_training_returns.json`, first
+The handcrafted rules are within 0.25 return of the optimum here, so the learner can
+at best match them; it does, within one SD. An earlier default of 2,500 episodes at
+alpha 0.15 left late-stage states under-trained (53.4% vs 62.0% completion; in the
+integrated case the greedy policy escalated where a search was worth about +80).
+Value iteration made that gap measurable and motivated the new defaults.
+
+**Shifted environment.** The same experiment with record-search success 0.1 (the
+`workflow_failure` setting). Each policy is retrained; the rules are unchanged.
+
+| Metric | Q-learning | Rules | Optimum |
+|---|---:|---:|---:|
+| Completion percentage | 27.8 ± 2.14 | 43.3 ± 2.46 | 27.8 ± 2.14 |
+| Mean return | 23.28 ± 2.16 | −8.65 ± 4.42 | 23.28 ± 2.15 |
+| Calls / episode | 1.91 | 4.94 | 1.92 |
+
+The rules keep searching a source that fails 90% of the time (−20 per failure) and
+complete more cases at a large cost; the learned policy escalates early, as the
+optimum does. This is the case for learning over fixed rules in this project: the
+policy adapts to the environment it acts in. Whether completing fewer cases is right
+depends on the reward weights, which are design assumptions.
+
+In the integrated system the IT agent trains a policy for the scenario's search
+success (`integration.learned_policy`, cached per value).
+Training curve: `rl_training.png`, 100-episode mean returns: `rl_training_returns.json`, first
 run Q-table: `rl_q_table.json`, scenario traces/safety probe: `rl_demo.json`.
-Training costs O(episodes × horizon × actions), space O(states × actions).
+Training costs O(episodes × horizon × actions), space O(states × actions); about
+one second per 40,000 episodes. Value iteration is O(reachable states × actions × outcomes).
 The transition kernel, numeric Q update, terminal bootstrap, bounded episodes,
 copied table evaluation, seeded replay and unsafe attempts are tested.
 Reference: Sutton & Barto, *Reinforcement Learning: An Introduction*, tabular Q-learning.

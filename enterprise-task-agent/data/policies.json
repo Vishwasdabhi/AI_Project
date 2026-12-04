@@ -55,5 +55,17 @@
       "EMP-014",
       "EMP-007"
     ]
-  ]
+  ],
+  "request_roles": {
+    "onboarding": [
+      "HR_MANAGER",
+      "HR_OFFICER",
+      "DIRECTOR"
+    ],
+    "account_recovery": [
+      "IT_ADMIN",
+      "IT_MANAGER",
+      "DIRECTOR"
+    ]
+  }
 }
