@@ -6,7 +6,7 @@
     "status": "SAT",
     "nodes": 19,
     "backtracks": 0,
-    "runtime_seconds": 0.0005358998896554112
+    "runtime_seconds": 0.0001408399994033971
   },
   {
     "scenario": "normal",
@@ -15,7 +15,7 @@
     "status": "SAT",
     "nodes": 7,
     "backtracks": 0,
-    "runtime_seconds": 0.000777199980802834
+    "runtime_seconds": 0.0002507660001356271
   },
   {
     "scenario": "unavailable_staff",
@@ -24,7 +24,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.00018800003454089165
+    "runtime_seconds": 6.57560003674007e-05
   },
   {
     "scenario": "unavailable_staff",
@@ -33,7 +33,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.00016489997506141663
+    "runtime_seconds": 6.32800001767464e-05
   },
   {
     "scenario": "resource_competition",
@@ -42,7 +42,7 @@
     "status": "UNSAT",
     "nodes": 2,
     "backtracks": 2,
-    "runtime_seconds": 5.370005965232849e-05
+    "runtime_seconds": 2.0991999917896464e-05
   },
   {
     "scenario": "resource_competition",
@@ -51,7 +51,7 @@
     "status": "UNSAT",
     "nodes": 1,
     "backtracks": 1,
-    "runtime_seconds": 5.200004670768976e-05
+    "runtime_seconds": 2.3196000256575644e-05
   },
   {
     "scenario": "approval_pending",
@@ -60,7 +60,7 @@
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 2.9999995604157448e-05
+    "runtime_seconds": 1.1621999874478206e-05
   },
   {
     "scenario": "approval_pending",
@@ -69,7 +69,7 @@
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.850002445280552e-05
+    "runtime_seconds": 8.011000318219885e-06
   },
   {
     "scenario": "approval_rejected",
@@ -78,7 +78,7 @@
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 2.589996438473463e-05
+    "runtime_seconds": 8.436999451078009e-06
   },
   {
     "scenario": "approval_rejected",
@@ -87,7 +87,7 @@
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.7200014553964138e-05
+    "runtime_seconds": 6.985999789321795e-06
   },
   {
     "scenario": "insufficient_budget",
@@ -96,7 +96,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 3.0099996365606785e-05
+    "runtime_seconds": 9.280000085709617e-06
   },
   {
     "scenario": "insufficient_budget",
@@ -105,7 +105,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.9799917936325073e-05
+    "runtime_seconds": 6.618000043090433e-06
   },
   {
     "scenario": "impossible_deadline",
@@ -114,7 +114,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.0001278999261558056
+    "runtime_seconds": 4.863799949816894e-05
   },
   {
     "scenario": "impossible_deadline",
@@ -123,7 +123,7 @@
     "status": "UNSAT",
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.0001183999702334404
+    "runtime_seconds": 4.130100023758132e-05
   },
   {
     "scenario": "competition_3",
@@ -132,7 +132,7 @@
     "status": "UNSAT",
     "nodes": 10,
     "backtracks": 5,
-    "runtime_seconds": 4.2899977415800095e-05
+    "runtime_seconds": 1.9005000467586797e-05
   },
   {
     "scenario": "competition_3",
@@ -141,7 +141,7 @@
     "status": "UNSAT",
     "nodes": 4,
     "backtracks": 3,
-    "runtime_seconds": 4.229997284710407e-05
+    "runtime_seconds": 1.968200012925081e-05
   },
   {
     "scenario": "competition_4",
@@ -150,7 +150,7 @@
     "status": "UNSAT",
     "nodes": 48,
     "backtracks": 16,
-    "runtime_seconds": 8.750008419156075e-05
+    "runtime_seconds": 3.633400046965107e-05
   },
   {
     "scenario": "competition_4",
@@ -159,7 +159,7 @@
     "status": "UNSAT",
     "nodes": 15,
     "backtracks": 10,
-    "runtime_seconds": 0.00011490005999803543
+    "runtime_seconds": 4.9384999329049606e-05
   },
   {
     "scenario": "competition_5",
@@ -168,7 +168,7 @@
     "status": "UNSAT",
     "nodes": 260,
     "backtracks": 65,
-    "runtime_seconds": 0.0003725000424310565
+    "runtime_seconds": 0.0001346970002487069
   },
   {
     "scenario": "competition_5",
@@ -177,7 +177,7 @@
     "status": "UNSAT",
     "nodes": 64,
     "backtracks": 41,
-    "runtime_seconds": 0.0005515998927876353
+    "runtime_seconds": 0.00020190099985484267
   },
   {
     "scenario": "competition_6",
@@ -186,7 +186,7 @@
     "status": "UNSAT",
     "nodes": 1630,
     "backtracks": 326,
-    "runtime_seconds": 0.0026505000423640013
+    "runtime_seconds": 0.0007283519998964039
   },
   {
     "scenario": "competition_6",
@@ -195,6 +195,6 @@
     "status": "UNSAT",
     "nodes": 325,
     "backtracks": 206,
-    "runtime_seconds": 0.00382710003759712
+    "runtime_seconds": 0.0011058030004278407
   }
 ]

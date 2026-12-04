@@ -8,7 +8,7 @@
       ],
       "edges": 2,
       "visited": 5,
-      "mean_runtime_seconds": 3.5239965654909612e-06,
+      "mean_runtime_seconds": 2.3799800328561107e-06,
       "repetitions": 50
     },
     "dfs": {
@@ -19,7 +19,7 @@
       ],
       "edges": 2,
       "visited": 3,
-      "mean_runtime_seconds": 2.3159920237958433e-06,
+      "mean_runtime_seconds": 1.3765399307885672e-06,
       "repetitions": 50
     }
   },

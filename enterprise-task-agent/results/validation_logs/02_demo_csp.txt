@@ -33,9 +33,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
       ]
     },
     "reasons": [],
+    "conditions": [],
     "nodes": 7,
     "backtracks": 0,
-    "runtime_seconds": 0.00044650002382695675
+    "runtime_seconds": 0.0003102000000581029
   },
   "unavailable_staff": {
     "status": "UNSAT",
@@ -43,9 +44,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "No legal staff/time domain: T-IT-01, T-IT-02"
     ],
+    "conditions": [],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 0.00010810000821948051
+    "runtime_seconds": 8.323300062329508e-05
   },
   "resource_competition": {
     "status": "UNSAT",
@@ -53,9 +55,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "Exhausted staff/time assignments under non-overlap and precedence constraints; not a minimal conflict explanation"
     ],
+    "conditions": [],
     "nodes": 1,
     "backtracks": 1,
-    "runtime_seconds": 4.3199979700148106e-05
+    "runtime_seconds": 2.923600004578475e-05
   },
   "approval_pending": {
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
@@ -63,9 +66,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "T-IT-02: external approval equipment is pending or lacks authorised provenance"
     ],
+    "conditions": [],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.610000617802143e-05
+    "runtime_seconds": 1.152400000137277e-05
   },
   "approval_rejected": {
     "status": "BLOCKED_BY_EXTERNAL_APPROVAL",
@@ -73,9 +77,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "T-IT-02: external approval equipment is rejected or lacks authorised provenance"
     ],
+    "conditions": [],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.6499892808496952e-05
+    "runtime_seconds": 1.0920000022451859e-05
   },
   "insufficient_budget": {
     "status": "UNSAT",
@@ -83,9 +88,10 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "Total approved task cost exceeds budget"
     ],
+    "conditions": [],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 1.8700025975704193e-05
+    "runtime_seconds": 9.983999916585162e-06
   },
   "impossible_deadline": {
     "status": "UNSAT",
@@ -93,8 +99,9 @@ CSP: joint employee/start domains; slots [start, end); external approvals are im
     "reasons": [
       "No legal staff/time domain: T-ADM-01"
     ],
+    "conditions": [],
     "nodes": 0,
     "backtracks": 0,
-    "runtime_seconds": 8.210004307329655e-05
+    "runtime_seconds": 5.302800036588451e-05
   }
 }

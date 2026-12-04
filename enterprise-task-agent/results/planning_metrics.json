@@ -83,7 +83,7 @@
         }
       ],
       "reasons": [],
-      "runtime_seconds": 8.539995178580284e-05,
+      "runtime_seconds": 5.5141999837360345e-05,
       "states": [
         [
           "admin_record_created",
@@ -234,7 +234,7 @@
       "reasons": [
         "Equipment needs authorised external Finance-route approval; request does not grant it"
       ],
-      "runtime_seconds": 0.0005681000184267759,
+      "runtime_seconds": 0.0004044620000058785,
       "states": [],
       "status": "BLOCKED"
     },
@@ -247,7 +247,7 @@
       "reasons": [
         "Equipment needs authorised external Finance-route approval; request does not grant it"
       ],
-      "runtime_seconds": 0.0009568000677973032,
+      "runtime_seconds": 0.0004041029997097212,
       "states": [],
       "status": "BLOCKED"
     },
@@ -260,7 +260,7 @@
       "reasons": [
         "Budget insufficient"
       ],
-      "runtime_seconds": 0.00026920007076114416,
+      "runtime_seconds": 0.00019005800004379125,
       "states": [],
       "status": "BLOCKED"
     },
@@ -333,7 +333,7 @@
         }
       ],
       "reasons": [],
-      "runtime_seconds": 0.0007579000666737556,
+      "runtime_seconds": 0.0005356100000426522,
       "states": [
         [
           "approval:equipment",
@@ -648,7 +648,7 @@
       "reasons": [
         "Goal unreachable in current action model"
       ],
-      "runtime_seconds": 0.0004121999954804778,
+      "runtime_seconds": 0.00016808899999887217,
       "states": [],
       "status": "NO_PLAN"
     },
@@ -721,7 +721,7 @@
         }
       ],
       "reasons": [],
-      "runtime_seconds": 0.0006640000501647592,
+      "runtime_seconds": 0.0007721800002400414,
       "states": [
         [
           "approval:equipment",
