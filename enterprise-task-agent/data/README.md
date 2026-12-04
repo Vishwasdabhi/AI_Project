@@ -24,17 +24,25 @@ individual employee fields. `normal.json` has an empty replacement map.
 
 | Scenario | Change / expected interpretation |
 |---|---|
-| normal | Approved purchase and feasible staff/time |
-| conflicting_records | Recent official slot_2 versus stale slot_4 email |
+| normal | Approved purchase and feasible staff/time; old email agrees with the official joining record |
+| conflicting_records | DOC-007 (stale email) says slot 4 against the recent official slot 2 |
+| outdated_records | DOC-006 (official record) is stale; the HR system of record is current |
 | unavailable_staff | IT staff availability empty; both planning IT routes removed; RL permission absent |
-| restricted_access | IT_ADMIN querying payroll; no payroll disclosure; RL protected operation denied |
+| restricted_access | Requester role EMPLOYEE may not open a case; IT cannot read payroll; RL protected operation denied |
 | approval_pending | Equipment pending with no approver ID |
 | approval_rejected | Equipment rejected with no approver ID |
 | impossible_deadline | Every task deadline 1; RL horizon 1 |
 | insufficient_budget | Maximum budget 500 |
 | workflow_failure | Primary planner route removed; RL search success 0.1 |
 | resource_competition | Two HR tasks, only EMP-007 available in slot 0 |
-| missing_records | No Bayesian evidence |
+| missing_records | DOC-006 and DOC-007 removed; no HR system entry (`hr_system_available: false`) |
+
+`staff_change` and `deadline_change` are not fixture files: they load `normal` and apply an
+update after planning (see `agents.py`). `hr_system.json` is the HR system of record, a second
+evidence source readable by HR roles. `request_eval.json` holds 24 held-out request phrasings
+with intended readings, used only to evaluate request interpretation. Tasks carry a `feature`
+(equipment, desk or null) that request interpretation uses to select subtasks, and
+`policies.request_roles` lists which roles may open each case type.
 
 Not every module interprets every scenario: CSP doesn't infer evidence, the planner
 doesn't schedule deadlines, and lexical search doesn't solve allocations. The

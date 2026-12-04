@@ -15,8 +15,15 @@ was produced with Codex assistance; students should review and explain it.
 | 6 | STRIPS state/actions, UCS, replay, parallel layers and replanning |
 | 7 | Observable MDP, transition kernel, authority and external approvals |
 | 8 | Q-learning, rule baseline, paired evaluation and training plots |
+| _unassigned_ | Department agents, manager agent, request interpretation, LLM backends (GenAI module) |
+| _unassigned_ | Integration glue, staged evidence, conditional approvals, integrated evaluation, UI |
+
+The GenAI module and the integration layer have no owner in the mapping above. The team must
+assign them; every member should still be able to explain them in the viva.
 
 All members share fixture-assumption review, safety regression testing and
 documentation. The integrated coordinator, departmental agents, UI, evaluation,
-and final report were implemented with Codex assistance. Individual student
+and final report were first implemented with Codex assistance. The multi-agent layer, request
+interpretation, staged evidence, conditional approvals, value-iteration baseline and RL
+retraining were later implemented with Claude Code assistance. Individual student
 ownership of these deliverables remains for the team to record.

@@ -12,7 +12,8 @@
     "required_permission": "verify_hr",
     "approval_key": null,
     "cost": 0,
-    "deadline_slot": 3
+    "deadline_slot": 3,
+    "feature": null
   },
   {
     "id": "T-FIN-01",
@@ -29,7 +30,8 @@
     "required_permission": "check_budget",
     "approval_key": null,
     "cost": 0,
-    "deadline_slot": 5
+    "deadline_slot": 5,
+    "feature": "equipment"
   },
   {
     "id": "T-ADM-01",
@@ -46,7 +48,8 @@
     "required_permission": "allocate_desk",
     "approval_key": null,
     "cost": 100,
-    "deadline_slot": 6
+    "deadline_slot": 6,
+    "feature": "desk"
   },
   {
     "id": "T-ADM-02",
@@ -63,7 +66,8 @@
     "required_permission": "create_admin_record",
     "approval_key": null,
     "cost": 0,
-    "deadline_slot": 6
+    "deadline_slot": 6,
+    "feature": null
   },
   {
     "id": "T-IT-01",
@@ -80,7 +84,8 @@
     "required_permission": "provision_standard_account",
     "approval_key": null,
     "cost": 0,
-    "deadline_slot": 6
+    "deadline_slot": 6,
+    "feature": null
   },
   {
     "id": "T-IT-02",
@@ -97,7 +102,8 @@
     "required_permission": "issue_equipment",
     "approval_key": "equipment",
     "cost": 800,
-    "deadline_slot": 7
+    "deadline_slot": 7,
+    "feature": "equipment"
   },
   {
     "id": "T-HR-02",
@@ -117,6 +123,7 @@
     "required_permission": "verify_hr",
     "approval_key": null,
     "cost": 0,
-    "deadline_slot": 8
+    "deadline_slot": 8,
+    "feature": null
   }
 ]

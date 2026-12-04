@@ -51,22 +51,26 @@ def main() -> None:
                     role_permissions=permissions, permitted_delegations=[],
                     approval_actions={"issue_equipment": "equipment"},
                     required_approvers={"equipment": "DIRECTOR"},
-                    graph_links=[["EMP-014", "EMP-007"]])
+                    graph_links=[["EMP-014", "EMP-007"]],
+                    # Roles allowed to open each case type. The request itself is authorised before any work starts.
+                    request_roles={"onboarding": ["HR_MANAGER", "HR_OFFICER", "DIRECTOR"],
+                                   "account_recovery": ["IT_ADMIN", "IT_MANAGER", "DIRECTOR"]})
     write("policies.json", policies)
     approvals = {"equipment": dict(status="approved", required_approver_role="DIRECTOR",
                                   approver_id="EMP-001", source="external_fixture")}
     write("approvals.json", approvals)
+    # The last column names the optional request feature a task serves. None means always required.
     task_rows = [
-        ("T-HR-01", "Verify HR information", "HR", 1, ["HR_OFFICER", "HR_MANAGER"], [], "verify_hr", None, 0, 3),
-        ("T-FIN-01", "Check equipment budget", "Finance", 1, ["FINANCE_OFFICER", "FINANCE_MANAGER"], ["T-HR-01"], "check_budget", None, 0, 5),
-        ("T-ADM-01", "Allocate desk", "Administration", 2, ["ADMIN_OFFICER", "ADMIN_MANAGER"], ["T-HR-01"], "allocate_desk", None, 100, 6),
-        ("T-ADM-02", "Create administrative record", "Administration", 1, ["ADMIN_OFFICER", "ADMIN_MANAGER"], ["T-HR-01"], "create_admin_record", None, 0, 6),
-        ("T-IT-01", "Create IT account", "IT", 1, ["IT_ADMIN", "IT_MANAGER"], ["T-HR-01"], "provision_standard_account", None, 0, 6),
-        ("T-IT-02", "Issue equipment", "IT", 1, ["IT_ADMIN", "IT_MANAGER"], ["T-FIN-01"], "issue_equipment", "equipment", 800, 7),
-        ("T-HR-02", "Close onboarding record", "HR", 1, ["HR_OFFICER", "HR_MANAGER"], ["T-ADM-01", "T-ADM-02", "T-IT-01", "T-IT-02"], "verify_hr", None, 0, 8),
+        ("T-HR-01", "Verify HR information", "HR", 1, ["HR_OFFICER", "HR_MANAGER"], [], "verify_hr", None, 0, 3, None),
+        ("T-FIN-01", "Check equipment budget", "Finance", 1, ["FINANCE_OFFICER", "FINANCE_MANAGER"], ["T-HR-01"], "check_budget", None, 0, 5, "equipment"),
+        ("T-ADM-01", "Allocate desk", "Administration", 2, ["ADMIN_OFFICER", "ADMIN_MANAGER"], ["T-HR-01"], "allocate_desk", None, 100, 6, "desk"),
+        ("T-ADM-02", "Create administrative record", "Administration", 1, ["ADMIN_OFFICER", "ADMIN_MANAGER"], ["T-HR-01"], "create_admin_record", None, 0, 6, None),
+        ("T-IT-01", "Create IT account", "IT", 1, ["IT_ADMIN", "IT_MANAGER"], ["T-HR-01"], "provision_standard_account", None, 0, 6, None),
+        ("T-IT-02", "Issue equipment", "IT", 1, ["IT_ADMIN", "IT_MANAGER"], ["T-FIN-01"], "issue_equipment", "equipment", 800, 7, "equipment"),
+        ("T-HR-02", "Close onboarding record", "HR", 1, ["HR_OFFICER", "HR_MANAGER"], ["T-ADM-01", "T-ADM-02", "T-IT-01", "T-IT-02"], "verify_hr", None, 0, 8, None),
     ]
     fields = ["id", "name", "department", "duration_slots", "eligible_roles", "predecessors",
-              "required_permission", "approval_key", "cost", "deadline_slot"]
+              "required_permission", "approval_key", "cost", "deadline_slot", "feature"]
     tasks = [dict(zip(fields, row)) for row in task_rows]
     write("tasks.json", tasks)
     all_roles = list(permissions)
@@ -77,7 +81,7 @@ def main() -> None:
         ("IT account provisioning", "Create standard IT account only after HR verification with provision permission.", "IT", all_roles, "policy"),
         ("Private payroll EMP-017", "Restricted payroll salary 73000 bank account FAKE-017.", "Finance", ["HR_MANAGER", "FINANCE_MANAGER", "DIRECTOR"], "record"),
         ("Joining record EMP-017", "HR official joining date slot 2 employee onboarding identity confirmed.", "HR", ["HR_MANAGER", "HR_OFFICER"], "record"),
-        ("Joining date old email", "Employee joining date slot 4 old provisional onboarding message.", "HR", all_roles, "email"),
+        ("Joining date old email", "Employee EMP-017 joining date slot 2 old provisional onboarding message.", "HR", all_roles, "email"),
         ("Equipment request ticket", "Laptop equipment purchase request approval pending finance budget.", "IT", all_roles, "ticket"),
         ("Budget ceiling", "Maximum equipment onboarding budget 1200 finance cost allocation.", "Finance", all_roles, "policy"),
         ("IT failure recovery", "Failed IT account provisioning escalate authorised fallback manual account route.", "IT", all_roles, "policy"),
@@ -100,6 +104,11 @@ def main() -> None:
                       allowed_roles=roles, origin_id="ORIGIN-008" if i in (8, 21) else f"ORIGIN-{i:03}")
                  for i, (title, body, dept, roles, kind) in enumerate(docs, 1)]
     write("documents.json", documents)
+    # HR system of record: a second, independently maintained source the HR agent can consult
+    # when the document repository alone does not give enough confidence.
+    write("hr_system.json", {"EMP-017": dict(field="joining_date", value="slot_2", updated="2026-10-22T09:00:00Z",
+                                             origin_id="HRIS-EMP-017", source_class="official",
+                                             allowed_roles=["HR_MANAGER", "HR_OFFICER"])})
     queries = [
         ("equipment director approval policy", ["DOC-001", "DOC-016"]),
         ("verify HR identity", ["DOC-002", "DOC-015"]),
@@ -118,7 +127,9 @@ def main() -> None:
         write(f"scenarios/{name}.json", dict(name=name, description=description,
                                            replace=replace or {}, **inputs))
     scenario("normal", "Feasible onboarding with preexisting authorised equipment approval.")
-    scenario("conflicting_records", "Recent HR record conflicts with stale email.",
+    conflicting = copy.deepcopy(documents)
+    conflicting[6]["body"] = "Employee EMP-017 joining date slot 4 old provisional onboarding message."
+    scenario("conflicting_records", "Recent HR record conflicts with stale email.", {"documents": conflicting},
              uncertainty_evidence=[
                  dict(value="slot_2", source_class="official", timestamp="2026-10-20", origin_id="HR-17"),
                  dict(value="slot_4", source_class="email", timestamp="2025-01-01", origin_id="MAIL-17")])
@@ -128,8 +139,8 @@ def main() -> None:
             employee["availability_slots"] = []
     scenario("unavailable_staff", "All authorised IT staff unavailable.", {"employees": unavailable},
              planning_remove=["primary_route", "fallback_route"], rl_permission=False)
-    scenario("restricted_access", "IT cannot retrieve payroll or authorise payroll operations.",
-             requester_role="IT_ADMIN", search_query="payroll salary bank", rl_permission=False)
+    scenario("restricted_access", "An EMPLOYEE requester may not open the case; IT cannot read payroll.",
+             requester_role="EMPLOYEE", search_query="payroll salary bank", rl_permission=False)
     for name, status in [("approval_pending", "pending"), ("approval_rejected", "rejected")]:
         changed = copy.deepcopy(approvals)
         changed["equipment"].update(status=status, approver_id=None)
@@ -154,7 +165,13 @@ def main() -> None:
             employee["availability_slots"] = []
     scenario("resource_competition", "Two HR tasks need one person in the only slot.",
              {"employees": one, "tasks": competition})
-    scenario("missing_records", "No evidence; verify with an authorised person.", uncertainty_evidence=[])
+    missing = [d for d in documents if d["id"] not in ("DOC-006", "DOC-007")]
+    scenario("missing_records", "No joining records and no HR system entry; verify with an authorised person.",
+             {"documents": missing}, uncertainty_evidence=[], hr_system_available=False)
+    outdated = copy.deepcopy(documents)
+    outdated[5]["timestamp"] = "2025-01-01T09:00:00Z"
+    scenario("outdated_records", "The only joining record is stale; the HR system of record is current.",
+             {"documents": outdated})
 
 
 if __name__ == "__main__":

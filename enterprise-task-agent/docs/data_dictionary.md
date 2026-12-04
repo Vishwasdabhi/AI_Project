@@ -27,12 +27,14 @@ order; algorithm tie breaking is explicitly sorted or follows documented order.
 | approval_key | Lookup in approvals; mandatory normative action mapping also enforced |
 | cost | Nonnegative fictional currency; fixed task total, not multiplied by duration |
 | deadline_slot | Exclusive latest finish measured from slot 0 |
+| feature | Optional request item the task serves (equipment, desk) or null for always-required tasks |
 | policies.role_permissions | Normative role-to-permission map |
 | approval_actions | Permission-to-approval-key map; issuing equipment requires equipment approval |
 | required_approvers | equipment → DIRECTOR; Finance routes but cannot grant this approval |
 | maximum_budget | Budget cap; pending approval does not supply available funds |
 | permitted_delegations | Empty; no implicit delegation or hierarchy-derived authority |
 | graph_links | Explicit public directory links supplementing manager/report edges |
+| request_roles | Workflow → roles that may open that case type |
 | approvals.status | approved / pending / rejected |
 | required_approver_role, approver_id | Required role and identified external fixture approver; pending/rejected have null ID |
 | approvals.source | external_fixture; solvers never change this table |
@@ -41,6 +43,8 @@ order; algorithm tie breaking is explicitly sorted or follows documented order.
 | search_queries.relevant_ids | Human-authored synthetic relevance labels, used only for retrieval evaluation |
 | evidence_model | Explicit priors, as_of date, source reliability, half life and accept threshold |
 | mdp_model | Finite horizon/request bound; initial and transition probabilities; reward assumptions |
+| hr_system.<EMP> | HR system of record entry: value, updated timestamp, origin_id, source_class, allowed_roles |
+| request_eval | Held-out request text with intended workflow, subject and optional items (null when not applicable) |
 
 Directory output contains only IDs and roles. Private salaries/notes never enter
 graph nodes. Unknown requester roles raise an informative error. The uncertainty
