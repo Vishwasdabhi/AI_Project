@@ -92,3 +92,19 @@ def test_optional_permission_and_approval_fields_can_be_absent():
     data["tasks"][0].pop("approval_key")
     result = solve(Problem.from_data(data))
     assert result.status == "SAT"
+
+
+def test_pending_approval_is_a_condition_only_when_allowed():
+    data = load_data(scenario="approval_pending")
+    p = Problem.from_data(data)
+    assert solve(p).status == "BLOCKED_BY_EXTERNAL_APPROVAL"
+    result = solve(p, allow_pending=True)
+    assert result.status == "SAT" and result.conditions == [
+        "T-IT-02: needs external equipment approval from DIRECTOR before execution"]
+    assert validate_solution(p, result.assignment, allow_pending=True) == []
+    assert any("invalid external approval" in e for e in validate_solution(p, result.assignment))
+    # Rejected or misrouted requests still block even when pending approvals are allowed.
+    rejected = Problem.from_data(load_data(scenario="approval_rejected"))
+    assert solve(rejected, allow_pending=True).status == "BLOCKED_BY_EXTERNAL_APPROVAL"
+    data["approvals"]["equipment"]["required_approver_role"] = "IT_MANAGER"
+    assert solve(Problem.from_data(data), allow_pending=True).status == "BLOCKED_BY_EXTERNAL_APPROVAL"

@@ -12,20 +12,24 @@ class SolveResult:
     status: str
     assignment: Assignment = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
+    conditions: list[str] = field(default_factory=list)
     nodes: int = 0
     backtracks: int = 0
     runtime_seconds: float = 0.0
 
 
-def solve(problem: Problem, improved: bool = True) -> SolveResult:
-    """Incremental binary constraints; no assignment can change external approvals."""
+def solve(problem: Problem, improved: bool = True, allow_pending: bool = False) -> SolveResult:
+    """Incremental binary constraints; no assignment can change external approvals.
+
+    allow_pending schedules around pending approvals and lists them as conditions.
+    """
     begun = perf_counter()
     problem.validate_input()
     result = SolveResult("UNSAT")
     def finish() -> SolveResult:
         result.runtime_seconds = perf_counter() - begun
         return result
-    blockers = problem.approval_blockers()
+    blockers, result.conditions = problem.approval_review(allow_pending)
     if blockers:
         result.status, result.reasons = "BLOCKED_BY_EXTERNAL_APPROVAL", blockers
         return finish()
@@ -93,7 +97,7 @@ def solve(problem: Problem, improved: bool = True) -> SolveResult:
         return None
     solution = search({}, domains)
     if solution is not None:
-        errors = validate_solution(problem, solution)
+        errors = validate_solution(problem, solution, allow_pending)
         if errors:
             raise AssertionError(f"Internal CSP verification failure: {errors}")
         result.status, result.assignment = "SAT", solution
